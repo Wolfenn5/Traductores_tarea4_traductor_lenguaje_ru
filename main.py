@@ -9,6 +9,8 @@ from RuLexer import RuLexer
 from RuParser import RuParser
 from MyVisitor import MyVisitor
 
+
+# Clase para redirigir la stdout a tkinter
 class RedirectText(object):
     def __init__(self, text_ctrl):
         self.output = text_ctrl
@@ -20,14 +22,16 @@ class RedirectText(object):
     def flush(self):
         pass
 
+
+# Funcion que ejecuta el codigo ru
 def run_code(input_code):
     input_stream = InputStream(input_code)
-    lexer = RuLexer(input_stream)
-    stream = CommonTokenStream(lexer)
-    parser = RuParser(stream)
+    lexer = RuLexer(input_stream) # pasa por el lexer para obtener los tokens
+    stream = CommonTokenStream(lexer) # crea el flujo de tokens
+    parser = RuParser(stream) # "parsea" el flujo de los tokens para obtener el arbol
     tree = parser.programa()
     visitor = MyVisitor()
-    result = visitor.visit(tree)
+    result = visitor.visit(tree) # genera el arbol
     return result
 
 def open_file():
@@ -42,16 +46,18 @@ def save_output():
     if file_path:
         with open(file_path, 'w', encoding='utf-8') as file:
             file.write(output_box.get("1.0", tk.END))
-            #file.write(output_box.get("1.0", tk.END))
+            #file.write(code_input.get("1.0", tk.END))
             
 
 def execute():
-    output_box.delete("1.0", tk.END)
+    output_box.delete("1.0", tk.END) # ejecuta lo que este en "la box" de entrada, 1 para indicar primera linea del texto
     try:
         code = code_input.get("1.0", tk.END)
         run_code(code)
     except Exception as e:
         messagebox.showerror("Error", str(e))
+
+
 
 root = tk.Tk()
 root.title("Traductor Ru")
